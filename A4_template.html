@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        img {
+            image-rendering: crisp-edges;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+        }
+
+        .title {
+            font-size: 48px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .divider {
+            border-top: 10px solid black;
+            height: 6px;
+            width: 90%;
+            margin: 15px auto 30px auto;
+        }
+
+        .qr-row {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .qr-small {
+            width: 200px;
+        }
+
+        .qr-big {
+            width: 520px;
+        }
+
+        .secret-box {
+            margin: 20px auto;
+            background: black;
+            color: white;
+            padding: 30px;
+            width: 85%;
+            font-family: monospace;
+            font-size: 16px;
+            line-height: 1.4;
+            word-break: break-all;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="title">
+        {{wallet_name}} Encrypted Seed
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="qr-row">
+
+        <img src="{{qr_code_file_path}}" class="qr-small">
+        <img src="{{wallet_svg_icon}}" class="qr-small">
+        <img src="{{qr_code_file_path}}" class="qr-small">
+
+    </div>
+
+    <div>
+        <img src="{{qr_code_file_path}}" class="qr-big">
+    </div>
+
+    <div class="secret-box">
+        {{encrypted_seed}}
+    </div>
+
+</body>
+
+</html>
